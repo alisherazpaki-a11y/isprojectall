@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive Single Columnar Transposition Cipher learning project">
+  <title>Columnar Cipher Lab | Information Security</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">▦</span> CIPHER<span>LAB</span></a>
+    <nav><a href="#tool">Cipher Tool</a><a href="#algorithm">Algorithm</a><a href="#security">Security Analysis</a><a href="#applications">Applications</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Single Columnar<br><span>Transposition Cipher</span></h1>
+      <p class="hero-copy">Encrypt and decrypt messages using a keyword. Explore the transposition grid and learn how this classical cipher works.</p>
+      <a class="primary-link" href="#tool">Launch cipher lab <span>↘</span></a>
+      <div class="hero-note">CLASSICAL CRYPTOGRAPHY <b>•</b> TRANSPOSITION TECHNIQUE</div>
+    </section>
+
+    <section class="tool-section" id="tool">
+      <div class="section-heading"><div><div class="eyebrow">01 / INTERACTIVE LAB</div><h2>Encryption & decryption</h2></div><span class="status">● READY</span></div>
+      <div class="tool-card">
+        <div class="field-grid">
+          <label>PLAINTEXT — FOR ENCRYPTION
+            <textarea id="plainText" rows="3" placeholder="Enter plaintext...">MEET ME AFTER THE CLASS</textarea>
+          </label>
+          <label>CIPHERTEXT — FOR DECRYPTION
+            <textarea id="cipherText" rows="3" placeholder="Paste ciphertext here..."></textarea>
+          </label>
+        </div>
+        <div class="key-row">
+          <label>KEYWORD
+            <input id="key" type="text" value="ZEBRA" placeholder="e.g. ZEBRA" maxlength="20">
+            <small>Use letters A–Z. Repeated letters are supported.</small>
+          </label>
+        </div>
+        <div class="button-row">
+          <button id="encryptBtn" class="btn-primary">Encrypt plaintext ↗</button>
+          <button id="decryptBtn" class="btn-secondary">Decrypt ciphertext ↙</button>
+          <button id="sampleBtn" class="btn-quiet">Load example</button>
+          <button id="clearBtn" class="btn-quiet">Clear fields</button>
+        </div>
+        <div id="messageBox" class="message-box" aria-live="polite">Enter plaintext and a keyword, then select Encrypt. To decrypt, paste ciphertext in the ciphertext box.</div>
+        <div class="result-panel">
+          <div class="result-head"><span>RESULT</span><button id="copyBtn" class="copy-btn">Copy result</button></div>
+          <div id="output" class="output">Your result will appear here</div>
+        </div>
+        <div class="visual-title"><div><span class="eyebrow">VISUAL BREAKDOWN</span><h3>Transposition grid</h3></div><span class="hint">Columns are read in key order</span></div>
+        <div id="gridArea" class="grid-area"><p class="empty-grid">Run encryption or decryption to generate the grid visualization.</p></div>
+      </div>
+    </section>
+
+    <section id="algorithm" class="content-section">
+      <div class="eyebrow">02 / HOW IT WORKS</div><h2>The algorithm</h2>
+      <p class="intro">A Single Columnar Transposition Cipher rearranges the positions of letters. It does not replace letters with other letters: the same letters remain in the message, but their order changes.</p>
+      <div class="steps">
+        <article><span>01</span><h3>Choose a keyword</h3><p>Write the keyword above the columns. Alphabetical order determines the order in which columns are read.</p></article>
+        <article><span>02</span><h3>Fill the grid</h3><p>Remove spaces and punctuation, then write the plaintext from left to right, one row at a time.</p></article>
+        <article><span>03</span><h3>Read columns</h3><p>Read each column from top to bottom in the alphabetical order of the keyword letters. Join the letters to form ciphertext.</p></article>
+        <article><span>04</span><h3>Reverse the process</h3><p>Restore the column segments in key order, rebuild the grid, then read rows from left to right.</p></article>
+      </div>
+      <div class="example-strip"><b>Example keyword: ZEBRA</b><p>Alphabetical reading order: A → B → E → R → Z</p><p class="mono">Original column positions: 4 → 2 → 1 → 3 → 0</p></div>
+    </section>
+
+    <section id="security" class="content-section dark-section">
+      <div class="eyebrow">03 / SECURITY ANALYSIS</div><h2>Strengths, weaknesses & attacks</h2>
+      <div class="analysis-grid">
+        <article><div class="mini-icon">⌁</div><h3>Limitations</h3><ul><li>It preserves letter frequencies.</li><li>Short messages reveal patterns more easily.</li><li>A small key space can be searched.</li><li>It provides no modern authentication or integrity.</li></ul></article>
+        <article><div class="mini-icon">⌕</div><h3>Common attacks</h3><ul><li><b>Brute force:</b> try possible column orders or keywords.</li><li><b>Frequency analysis:</b> use preserved letter counts and language patterns.</li><li><b>Known plaintext:</b> compare a known message with its ciphertext to infer the arrangement.</li></ul></article>
+        <article><div class="mini-icon">◇</div><h3>Countermeasures</h3><ul><li>Do not use this cipher to protect real data.</li><li>Use modern, vetted encryption such as AES-GCM through trusted libraries.</li><li>Use long, randomly generated keys with modern cryptographic systems.</li><li>Protect keys and authenticate encrypted data.</li></ul></article>
+      </div>
+      <p class="warning"><b>Important:</b> This is an educational classical cipher. Its countermeasures are not a way to make it secure for modern use; use modern authenticated encryption instead.</p>
+    </section>
+
+    <section id="applications" class="content-section">
+      <div class="eyebrow">04 / REAL-WORLD CONTEXT</div><h2>Applications & relevance</h2>
+      <div class="application-card">
+        <div><span class="app-label">HISTORICAL USE</span><h3>Learning and historical cryptography</h3><p>Columnar transposition is useful for understanding early manual message-scrambling methods and the development of cryptanalysis.</p></div>
+        <div><span class="app-label">TODAY</span><h3>Education, not production security</h3><p>It is used in classroom demonstrations, puzzle design, and introductory cybersecurity labs. It is not considered secure for protecting real communications or stored data.</p></div>
+      </div>
+      <div class="takeaway"><span>KEY TAKEAWAY</span><p>Transposition changes <b>where</b> letters appear, not <b>what</b> the letters are.</p></div>
+    </section>
+  </main>
+  <footer><span>CIPHERLAB / COLUMNAR CIPHER</span><span>Single Columnar Transposition Cipher · Learning edition</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
